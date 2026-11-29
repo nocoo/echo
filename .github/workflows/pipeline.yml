@@ -33,11 +33,10 @@ jobs:
     if: >-
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.deploy == true)
-    uses: nocoo/base-ci/.github/workflows/deploy-docker.yml@9933a7461a312cfaac526ccc5907357a7e3f669a # v2026.25
+    uses: nocoo/base-ci/.github/workflows/deploy-docker.yml@88a1b548af2b2243e4e5a6b0e9f083868a2f746f # v2026.26
     with:
       auto-rollback: true
-      tailscale: true
-      environment: echo / production
+      environment: production
       images: '[{"image":"ghcr.io/nocoo/echo","service":"web","context":".","file":"packages/ip-service/Dockerfile"}]'
       deploy-directory: /data/echo
       remote-verify-command: |
@@ -93,13 +92,3 @@ jobs:
         echo "✅ dashboard edge smoke passed"
         )
       timeout-minutes: 25
-    secrets:
-      VPS_HOST: ${{ secrets.VPS_HOST }}
-      VPS_USER: ${{ secrets.VPS_USER }}
-      VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
-      VPS_PORT: ${{ secrets.VPS_PORT }}
-      VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
-      GHCR_PULL_USER: ${{ secrets.GHCR_PULL_USER }}
-      GHCR_PULL_TOKEN: ${{ secrets.GHCR_PULL_TOKEN }}
-      TS_OAUTH_CLIENT_ID: ${{ secrets.TS_OAUTH_CLIENT_ID }}
-      TS_AUDIENCE: ${{ secrets.TS_AUDIENCE }}
