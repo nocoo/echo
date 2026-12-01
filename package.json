@@ -14,7 +14,7 @@
     "docker:local:down": "docker compose -f deploy/compose.local.yaml down"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
+    "@biomejs/biome": "2.6.9",
     "husky": "^9.1.7"
   },
   "overrides": {
@@ -24,8 +24,8 @@
     "postcss": "^8.5.18",
     "sharp": "^0.35.5",
     "undici": "^7.30.1",
-    "vite": "8.3.8",
-    "ws": "^8.21.0",
+    "vite": "8.4.0",
+    "ws": "^8.23.1",
     "source-map-js": "1.2.2"
   }
 }
