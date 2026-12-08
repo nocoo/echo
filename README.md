@@ -119,7 +119,7 @@ swiftbar/               macOS 菜单栏脚本
 docs/                   设计文档与英文 README
 ```
 
-IP 服务的部署形态是 jp4 上的 Docker 容器：Cloudflare → 共享 Caddy（Origin 证书 + mTLS）→ 容器 `:7010`。`main` 分支 CI 通过后由 [deploy 工作流](.github/workflows/deploy.yml) 调 `base-ci` 构建 GHCR 镜像并部署；IP 数据库不打包进镜像，由主机上的定时任务独立刷新。细节见 [deploy/README.md](deploy/README.md)。其他组件独立部署，参考 [DNS 设计文档](docs/07-dns-leak-detection.md)。
+IP 服务的部署形态是 jp4 上的 Docker 容器：Cloudflare → 共享 Caddy（Origin 证书 + mTLS）→ 容器 `:7010`。`main` 分支 CI 通过后由 [Pipeline 工作流](.github/workflows/pipeline.yml) 调 `base-ci` 构建 GHCR 镜像并部署；IP 数据库不打包进镜像，由主机上的定时任务独立刷新。细节见 [deploy/README.md](deploy/README.md)。其他组件独立部署，参考 [DNS 设计文档](docs/07-dns-leak-detection.md)。
 
 ## 测试
 

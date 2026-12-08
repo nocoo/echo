@@ -119,7 +119,7 @@ swiftbar/               macOS menu bar script
 docs/                   Design documents and English README
 ```
 
-The IP service runs as a Docker container on jp4: Cloudflare, then the shared Caddy (Origin certificate plus mTLS), then the container on `:7010`. Once CI passes on `main`, the [deploy workflow](../.github/workflows/deploy.yml) builds a GHCR image through `base-ci` and deploys it. IP databases are not baked into the image; a host timer refreshes them independently. See [deploy/README.md](../deploy/README.md). Other components deploy separately; see the [DNS design document](07-dns-leak-detection.md).
+The IP service runs as a Docker container on jp4: Cloudflare, then the shared Caddy (Origin certificate plus mTLS), then the container on `:7010`. Once CI passes on `main`, the [pipeline workflow](../.github/workflows/pipeline.yml) builds a GHCR image through `base-ci` and deploys it. IP databases are not baked into the image; a host timer refreshes them independently. See [deploy/README.md](../deploy/README.md). Other components deploy separately; see the [DNS design document](07-dns-leak-detection.md).
 
 ## Tests
 
