@@ -41,15 +41,18 @@ docker compose ps
 ### collector Worker Maintenance
 
 ```bash
-# Deploy (from packages/collector/)
-cd packages/collector && npx wrangler deploy
+# Build & dry-run / deploy (from packages/collector/)
+cd packages/collector
+bun run build          # cf build -> .cloudflare/output
+bun run deploy:check   # cf deploy --prebuilt --dry-run
+bun run deploy         # cf deploy --prebuilt
 
 # Tail logs
-npx wrangler tail echo-collector
+cf observability tail --worker echo-collector
 
 # KV inspection
-npx wrangler kv key list --binding ECHO
-npx wrangler kv key get --binding ECHO "dns:<token>"
+cf kv keys list --namespace-id c8b08f1809d2416db8f2c0270c0a04a9
+cf kv keys get "dns:<token>" --namespace-id c8b08f1809d2416db8f2c0270c0a04a9 --text
 ```
 
 - KV namespace: `echo` (id: `c8b08f1809d2416db8f2c0270c0a04a9`)

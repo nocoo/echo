@@ -7,7 +7,7 @@ Docs: [README](README.md) · [Docs Index](docs/README.md) · [Testing](docs/05-t
 
 - Local dev: `bun run dev` serves IP + console on `:7010` (`echo.dev.hexly.ai`); defaults `STATE_DIR=./state`, `DASHBOARD_DIR=packages/dashboard/dist`.
 - IP datasets: dev needs local DBs in `packages/ip-service/data/` or `IPDB_DIR` via `bun run --cwd packages/ip-service ipdb:update` (never committed).
-- Package checks: run `typecheck`, `test:coverage`, `test:e2e` via `--cwd packages/{ip-service,dashboard,collector}`; `collector` typecheck is local-only.
+- Package checks: run `typecheck`, `test:coverage`, `test:e2e` via `--cwd packages/{ip-service,dashboard,collector}`; `collector` uses `cloudflare.config.ts` + `@cloudflare/vite-plugin` (`cf dev`, `cf workers types`, `cf build` → `.cloudflare/output`, `cf deploy --prebuilt --dry-run`), and its typecheck is local-only.
 - Release: authorized releases run `bun run --cwd packages/ip-service release` (`minor`/`major`/`-- --dry-run`); `main` push deploys Docker; verify `/api/live`.
 
 ## Invariants
@@ -37,5 +37,5 @@ Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.y
 | --- | --- | --- |
 | Dev (IP + Console) | `127.0.0.1:7010` (`https://echo.dev.hexly.ai`), `data/`, `./state`, `packages/dashboard/dist` | Single port matching prod; free `:7010` first; preserve daily data |
 | Tests (`L3` / `L4`) | Random local ports, temp `STATE_DIR`/`SPOOL_DIR`/`IPDB_DIR` (synthetic XDB/MMDB) & temp dist | Isolated per run; verifies instance ID & stops server before cleanup |
-| Collector dev | Local Wrangler / Miniflare `ECHO` KV | Local only; per-run `_test_marker` wiring is `planned` |
+| Collector dev | Local `cf dev` / Miniflare `ECHO` KV (`cloudflare.config.ts`, `.cloudflare/`) | Local only; per-run `_test_marker` wiring is `planned` |
 | Prod | `https://echo.nocoo.cloud` (jp4), `echo-collector.worker.hexly.ai`, jp2 UDP `:53` | Never target in automated tests; read-only unless deploy authorized |

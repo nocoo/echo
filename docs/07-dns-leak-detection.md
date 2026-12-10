@@ -52,7 +52,8 @@ echo/
 │   └── collector/           # Cloudflare Worker（结果收集 API）
 │       ├── src/
 │       │   └── index.ts     # 原生 fetch handler
-│       ├── wrangler.toml
+│       ├── cloudflare.config.ts
+│       ├── vite.config.mts
 │       ├── package.json
 │       └── tsconfig.json
 │
