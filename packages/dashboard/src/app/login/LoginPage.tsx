@@ -40,15 +40,12 @@ export default function LoginPage() {
         title="管理台"
         subtitle="使用 Google 账号登录"
         error={message}
-        status="Google 账号验证"
+        status="Google OAuth"
         statusTone="success"
       >
         <LoginProviderButton provider="google" href="/api/auth/google">
           使用 Google 登录
         </LoginProviderButton>
-        <p className="text-center text-basalt-xs text-basalt-muted-foreground/70">
-          仅限白名单邮箱可登录
-        </p>
       </LoginBadge>
     </LoginScreen>
   );
