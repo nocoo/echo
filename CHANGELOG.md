@@ -1,5 +1,10 @@
 # Changelog
 
+## [v2.1.34] - 2026-12-18
+
+### Changed
+- Bump `nocoo/base-ci` to `v2026.27` (`a8a3184`) and Node.js to `26.15.1` (CVE-2026-143945).
+
 ## [v2.1.33] - 2026-12-18
 
 ### Changed
