@@ -1,5 +1,68 @@
 # Changelog
 
+## [v2.1.32] - 2026-12-18
+
+### Changed
+- Adopt basalt login-badge component
+- Upgrade semver to 7.8.6
+- Upgrade @types/react to 19.3.4
+- Upgrade @biomejs/biome to 2.6.11
+- Upgrade jsdom to 31.3.0
+- Upgrade @playwright/test to 1.66.0
+- Upgrade cf to 1.1.0
+- Upgrade @cloudflare/vite-plugin 2.0.3
+- Upgrade vite to 8.4.2
+- Upgrade react-router to 8.5.4
+- Upgrade lru-cache to 11.6.0
+- Upgrade ip2region.js to 3.2.2
+- Upgrade jose to 6.3.1
+- Migrate from wrangler to cf cli 1.0
+- Normalize agents.md to v3
+- Update broken workflow links to pipeline.yml
+- Upgrade wrangler to 4.171.0 (#413)
+- Upgrade @playwright/test to 1.65.2 (#412)
+- Upgrade vite to 8.4.1 and @vitejs/plugin-react to 6.3.1 (#417, #415)
+- Upgrade maxmind to 5.1.1 (#416)
+- Upgrade @biomejs/biome to 2.6.10 (#418)
+- Upgrade lru-cache to 11.5.4 (#409)
+- Upgrade vite to 8.4.0 (#406)
+- Upgrade vitest and @vitest/coverage-v8 to 5.1.2 (#404, #405)
+- Upgrade react-router to 8.5.3 (#403)
+- Upgrade hono to 4.13.23 (#402)
+- Upgrade @types/react to 19.3.3 (#401)
+- Upgrade @biomejs/biome to 2.6.9 (#400)
+- Upgrade wrangler to 4.169.1 (#392)
+- Upgrade @cloudflare/workers-types to 5.20261129.1 (#377)
+- Upgrade @nocoo/basalt to 3.6.3
+- Migrate to zero-secret Tailscale SSH and production environment
+- Align coverage exclusions and 90/85 thresholds
+- Enable PR concurrency cancellation and upgrade base-ci to v2026.25
+- Use prod-deps for ip-service runner and tighten .dockerignore
+- Migrate to unified pipeline.yml (base-ci v2026.24)
+- Upgrade base-ci to v2026.20 (ldd-aware setup-playwright)
+- Bump base-ci pins to v2026.19
+- Bump base-ci to v2026.18 and adopt setup-playwright and z1-gate
+- Move L2 IP E2E to L3, exclude Views, and set 80% L1 floor
+- Align workflows with base-ci v2026.17
+- Enforce allowOnly and passWithNoTests false in L1 vitest config
+- Upgrade @nocoo/basalt to 3.6.0
+- Bump jose to 6.2.18 (#397)
+- Bump vitest to 5.1.1 (#396)
+- Bump react-router to 8.5.2 (#395)
+- Bump @vitest/coverage-v8 to 5.1.1 (#394)
+- Bump hono to 4.13.19 (#391)
+- Bump @biomejs/biome to 2.6.8 (#390)
+- Bump @playwright/test to 1.65.1 (#387)
+- Bump maxmind to 5.1.0 (#384)
+- Bump base-ci to v2026.16
+- Normalize AGENTS.md to system1 v2 standard
+
+### Fixed
+- Bump ws override to ^8.23.1 for GHSA-37g9-w4hg-h9qr
+- Pass --ignore-scripts to prod-deps install to skip husky
+- Hide duplicate sheet close button in SidebarDrawer
+- Dedupe basalt in vitest and wrap mobile sidebar in provider
+
 ## [v2.1.31] - 2026-11-20
 
 ### Changed
