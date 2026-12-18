@@ -1,5 +1,10 @@
 # Changelog
 
+## [v2.1.33] - 2026-12-18
+
+### Changed
+- Simplify login badge card
+
 ## [v2.1.32] - 2026-12-18
 
 ### Changed
