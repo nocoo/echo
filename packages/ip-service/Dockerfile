@@ -1,4 +1,4 @@
-FROM oven/bun:1.4.4@sha256:1d22548f177f4ff38e0c15baa3c2c46c6c2060ba2d1bc573bb4720b407548f1d AS deps
+FROM oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8 AS deps
 WORKDIR /app
 COPY package.json bun.lock ./
 COPY packages/ip-service/package.json ./packages/ip-service/
@@ -6,7 +6,7 @@ COPY packages/collector/package.json ./packages/collector/
 COPY packages/dashboard/package.json ./packages/dashboard/
 RUN bun install --frozen-lockfile
 
-FROM oven/bun:1.4.4@sha256:1d22548f177f4ff38e0c15baa3c2c46c6c2060ba2d1bc573bb4720b407548f1d AS prod-deps
+FROM oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8 AS prod-deps
 WORKDIR /app
 COPY package.json bun.lock ./
 COPY packages/ip-service/package.json ./packages/ip-service/
@@ -19,7 +19,7 @@ WORKDIR /app
 COPY packages/dashboard ./packages/dashboard
 RUN bun run --cwd packages/dashboard build
 
-FROM oven/bun:1.4.4@sha256:1d22548f177f4ff38e0c15baa3c2c46c6c2060ba2d1bc573bb4720b407548f1d AS runner
+FROM oven/bun:1.5.0@sha256:01967713f1169462f5d7a800801b3371a1061262bb44b9425a9049cee5d8eed8 AS runner
 WORKDIR /app/packages/ip-service
 COPY --from=prod-deps /app/node_modules /app/node_modules
 COPY --from=prod-deps /app/packages/ip-service/node_modules ./node_modules
