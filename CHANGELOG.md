@@ -1,5 +1,12 @@
 # Changelog
 
+## [v2.1.35] - 2026-12-19
+
+### Changed
+- Migrate to Bun 1.5.0 native test, lint, format, and typecheck toolchain, replacing Vitest, Biome, TypeScript 7, and Husky with `bunfig.toml` and `.githooks/`.
+- Bump `nocoo/base-ci` to `v2026.28` (`75d55d9`) in `pipeline.yml` and `quality-slots.yml`.
+- Bump `packages/ip-service/Dockerfile` base images to `oven/bun:1.5.0`.
+
 ## [v2.1.34] - 2026-12-18
 
 ### Changed
