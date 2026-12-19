@@ -6,11 +6,15 @@
   "scripts": {
     "dev": "vite build --watch",
     "build": "vite build",
-    "test": "vitest run",
-    "test:coverage": "vitest run --coverage",
+    "test": "bun test tests/unit",
+    "test:coverage": "bun test tests/unit --coverage --coverage-reporter=text --coverage-reporter=lcov --coverage-dir=coverage",
     "test:e2e": "playwright test",
-    "lint": "biome check --error-on-warnings .",
-    "typecheck": "tsc --noEmit"
+    "lint": "bun lint --no-script --max-warnings=0",
+    "lint:fix": "bun lint --no-script --fix",
+    "format": "bun fmt --check --no-script",
+    "format:write": "bun fmt --no-script",
+    "check": "bun fmt --check --no-script && bun lint --no-script --max-warnings=0 && bun check --no-script",
+    "typecheck": "bun check --no-script"
   },
   "dependencies": {
     "@nocoo/basalt": "^3.6.5",
@@ -22,14 +26,12 @@
     "@playwright/test": "1.66.0",
     "@tailwindcss/vite": "4.3.5",
     "@testing-library/react": "16.3.3",
+    "@types/bun": "1.5.0",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
     "@vitejs/plugin-react": "6.3.1",
-    "@vitest/coverage-v8": "5.1.2",
     "jsdom": "31.3.0",
     "tailwindcss": "4.3.5",
-    "typescript7": "npm:typescript@7.0.2",
-    "vite": "8.4.2",
-    "vitest": "5.1.2"
+    "vite": "8.4.2"
   }
 }

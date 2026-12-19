@@ -1,5 +1,7 @@
+import { describe, expect, test, vi } from "bun:test";
+
 import { act, renderHook, waitFor } from "@testing-library/react";
-import { describe, expect, test, vi } from "vitest";
+
 import { useKeys } from "../../src/app/keys/use-keys";
 import { useLookup } from "../../src/app/lookup/use-lookup";
 import { useOverview } from "../../src/app/overview/use-overview";

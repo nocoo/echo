@@ -1,4 +1,5 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "bun:test";
+
 import { isPublicOrigin } from "../../src/admin/origin-policy.js";
 
 describe("isPublicOrigin", () => {

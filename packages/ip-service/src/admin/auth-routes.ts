@@ -1,6 +1,7 @@
 import type { Context, Env, Hono } from "hono";
 import { deleteCookie, getCookie, setCookie } from "hono/cookie";
 import type { CookieOptions } from "hono/utils/cookie";
+
 import type { AuthConfig } from "./auth-config.js";
 import { isEmailAllowed } from "./auth-config.js";
 import type { GoogleProfile } from "./google-oauth.js";

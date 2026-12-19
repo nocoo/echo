@@ -1,7 +1,8 @@
+import { beforeEach, describe, expect, test, vi } from "bun:test";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { beforeEach, describe, expect, test, vi } from "vitest";
+
 import { Store } from "../../src/lib/store.js";
 import { version } from "../../src/lib/version.js";
 import { createApp } from "../../src/server.js";
@@ -52,7 +53,7 @@ describe("GET /api/live", () => {
     expect(body.component).toBe("echo");
     expect(body.database).toEqual({ connected: true, ageDays: 0 });
     expect(typeof body.timestamp).toBe("string");
-    expect(new Date(body.timestamp as string).toISOString()).toBe(body.timestamp);
+    expect(new Date(body.timestamp as string).toISOString()).toBe(body.timestamp as string);
     expect(typeof body.uptime).toBe("number");
     expect(body.uptime).toBeGreaterThanOrEqual(0);
     expect(JSON.stringify(body)).not.toContain("refreshedAt");
@@ -201,7 +202,7 @@ describe("GET /api/ip", () => {
 
     const body = (await res.json()) as Record<string, unknown>;
     expect(body.ip).toBe("8.8.8.8");
-    expect(receivedIp).toBe("8.8.8.8");
+    expect<string | null>(receivedIp).toBe("8.8.8.8");
   });
 
   test("ignores query ip when api key is missing", async () => {
@@ -230,7 +231,7 @@ describe("GET /api/ip", () => {
 
     const body = (await res.json()) as Record<string, unknown>;
     expect(body.ip).toBe("1.2.3.4");
-    expect(receivedIp).toBe("1.2.3.4");
+    expect<string | null>(receivedIp).toBe("1.2.3.4");
   });
 
   test("ignores query ip when api key is wrong", async () => {
@@ -262,7 +263,7 @@ describe("GET /api/ip", () => {
 
     const body = (await res.json()) as Record<string, unknown>;
     expect(body.ip).toBe("1.2.3.4");
-    expect(receivedIp).toBe("1.2.3.4");
+    expect<string | null>(receivedIp).toBe("1.2.3.4");
   });
 
   test("falls back to source ip when authenticated but no query ip", async () => {
@@ -294,7 +295,7 @@ describe("GET /api/ip", () => {
 
     const body = (await res.json()) as Record<string, unknown>;
     expect(body.ip).toBe("1.2.3.4");
-    expect(receivedIp).toBe("1.2.3.4");
+    expect<string | null>(receivedIp).toBe("1.2.3.4");
   });
 
   test("ignores query ip when no api key is configured on server", async () => {
@@ -325,7 +326,7 @@ describe("GET /api/ip", () => {
 
     const body = (await res.json()) as Record<string, unknown>;
     expect(body.ip).toBe("1.2.3.4");
-    expect(receivedIp).toBe("1.2.3.4");
+    expect<string | null>(receivedIp).toBe("1.2.3.4");
   });
 
   test("returns providers array when detail=true", async () => {

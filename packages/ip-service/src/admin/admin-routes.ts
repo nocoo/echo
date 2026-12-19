@@ -1,4 +1,5 @@
 import type { Hono } from "hono";
+
 import { readDataInventory, summarizeInventory } from "../lib/dataInventory.js";
 import type { Store } from "../lib/store.js";
 import type { LookupResult } from "../services/ipLookup.js";

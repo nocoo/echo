@@ -1,22 +1,24 @@
 {
   "name": "echo",
   "private": true,
+  "packageManager": "bun@1.5.0",
   "workspaces": [
     "packages/*"
   ],
   "scripts": {
-    "prepare": "husky",
     "dev": "bun run --filter @echo/ip-service --filter @echo/dashboard dev",
     "build": "bun run --filter \"@echo/dashboard\" build",
-    "lint": "biome check --error-on-warnings .",
-    "lint:fix": "biome check --write --error-on-warnings .",
+    "typecheck": "bun run --cwd packages/ip-service typecheck && bun run --cwd packages/dashboard typecheck",
+    "lint": "bun lint --no-script --max-warnings=0",
+    "lint:fix": "bun lint --no-script --fix",
+    "format": "bun fmt --check --no-script",
+    "format:write": "bun fmt --no-script",
+    "check": "bun fmt --check --no-script && bun lint --no-script --max-warnings=0 && bun run typecheck",
     "docker:local": "docker compose -f deploy/compose.local.yaml up --build -d",
     "docker:local:down": "docker compose -f deploy/compose.local.yaml down"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
-    "cf": "1.1.0",
-    "husky": "^9.1.7"
+    "cf": "1.1.0"
   },
   "overrides": {
     "esbuild": "^0.28.1",

@@ -1,5 +1,7 @@
+import { describe, expect, test } from "bun:test";
+
 import { SignJWT } from "jose";
-import { describe, expect, test } from "vitest";
+
 import { signSession, verifySession } from "../../src/admin/session.js";
 
 const secret = "session-secret-long-enough-for-hs256-signing";

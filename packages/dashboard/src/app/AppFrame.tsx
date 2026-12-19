@@ -5,6 +5,7 @@ import { LoadingScreen } from "@nocoo/basalt/components/loading-screen";
 import { ThemeToggle } from "@nocoo/basalt/components/theme-toggle";
 import { Suspense, useEffect, useId, useRef, useState } from "react";
 import { Navigate, Outlet, useLocation, useNavigate } from "react-router";
+
 import { IslandSkeleton } from "../components/island-skeleton";
 import { Logo } from "../components/Logo";
 import type { MeResponse } from "../lib/api";
@@ -53,10 +54,9 @@ function AppFrameShell() {
     return () => apiClient.setUnauthorizedHandler(null);
   }, []);
 
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a route change closes the drawer without remounting the shell.
   useEffect(() => {
     setMobileOpen(false);
-  }, [location.pathname]);
+  }, [location.pathname, setMobileOpen]);
 
   useEffect(() => {
     if (!isMobile) setMobileOpen(false);

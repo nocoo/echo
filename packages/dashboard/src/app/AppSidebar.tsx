@@ -24,6 +24,7 @@ import {
 import { Boxes, KeyRound, Search, Wrench } from "@nocoo/basalt/icons";
 import { type ReactNode, useCallback, useState } from "react";
 import { useLocation } from "react-router";
+
 import { Logo } from "../components/Logo";
 import type { MeResponse } from "../lib/api";
 import {

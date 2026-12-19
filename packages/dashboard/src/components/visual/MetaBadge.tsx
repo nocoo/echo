@@ -1,4 +1,5 @@
 import { Badge } from "@nocoo/basalt";
+
 import type { MetaTone } from "../../lib/visual";
 
 const TONES: Record<MetaTone, string> = {

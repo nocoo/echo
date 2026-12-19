@@ -1,5 +1,6 @@
 import maxmind, { type Reader } from "maxmind";
 import type { Response } from "mmdb-lib";
+
 import { resolveDataFile } from "../../lib/dataFile.js";
 
 const readers = new Map<string, Reader<Response>>();

@@ -1,5 +1,6 @@
+import { describe, expect, test, vi } from "bun:test";
 import { createHash } from "node:crypto";
-import { describe, expect, test, vi } from "vitest";
+
 import {
   buildAuthorizeUrl,
   callbackUrl,

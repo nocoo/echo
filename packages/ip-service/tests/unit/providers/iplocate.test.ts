@@ -1,4 +1,5 @@
-import { beforeEach, describe, expect, test, vi } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "bun:test";
+
 import { IplocateProvider } from "../../../src/services/providers/iplocate.js";
 import { resetMmdbCache } from "../../../src/services/providers/mmdb.js";
 

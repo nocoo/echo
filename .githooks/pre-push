@@ -1,7 +1,9 @@
+#!/bin/sh
 set -eu
 
 bun run --cwd packages/ip-service test
 bun run --cwd packages/dashboard test
+bun run format
 bun run lint
 bun run --cwd packages/ip-service test:e2e
 bun run --cwd packages/dashboard test:e2e

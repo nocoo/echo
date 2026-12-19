@@ -1,4 +1,5 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "bun:test";
+
 import type { IpLocation, IpProvider } from "../../src/services/ipProvider.js";
 
 describe("IpProvider interface", () => {

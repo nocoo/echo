@@ -1,0 +1,39 @@
+[fmt]
+useTabs = false
+tabWidth = 2
+printWidth = 100
+singleQuote = false
+semi = true
+sortImports = true
+ignorePatterns = [
+  "**/*.md",
+  "**/*.toml",
+  "**/*.yml",
+  "**/*.yaml",
+  "bun.lock",
+  ".github/workflows/**",
+  "**/coverage/**",
+  "**/dist/**",
+  "**/data/**",
+  "**/.cloudflare/**",
+]
+
+[lint]
+maxWarnings = 0
+
+[lint.rules]
+"bun:test/no-focused-tests" = "error"
+"bun:test/no-disabled-tests" = "error"
+
+[test]
+coverageSkipTestFiles = true
+coverageReporter = ["text", "lcov"]
+coverageDir = "./coverage"
+coveragePathIgnorePatterns = [
+  "**/node_modules/**",
+  "**/dist/**",
+  "**/*.d.ts",
+  "**/*.test.ts",
+  "**/*.test.tsx",
+  "**/tests/fixtures/**",
+]

@@ -1,5 +1,7 @@
+import { beforeEach, describe, expect, test } from "bun:test";
+
 import type { Searcher } from "ip2region.js";
-import { beforeEach, describe, expect, test } from "vitest";
+
 import {
   CACHE_TTL_MS,
   getClient,

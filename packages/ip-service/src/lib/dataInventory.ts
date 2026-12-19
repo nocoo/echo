@@ -1,6 +1,8 @@
 import { stat } from "node:fs/promises";
 import path from "node:path";
+
 import maxmind from "maxmind";
+
 import { DATA_MAX_AGE_DAYS } from "./dataVersion.js";
 
 export interface DataManifestEntry {

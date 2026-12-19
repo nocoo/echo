@@ -1,8 +1,9 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "bun:test";
+
 import {
   bumpVersion,
-  type Commit,
   classifyCommits,
+  type Commit,
   compareSemver,
   formatChangelogSection,
   parseSemver,

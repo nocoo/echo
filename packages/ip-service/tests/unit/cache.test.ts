@@ -1,4 +1,5 @@
-import { beforeEach, describe, expect, test } from "vitest";
+import { beforeEach, describe, expect, test } from "bun:test";
+
 import type { CachedLookup } from "../../src/services/cache.js";
 import {
   CACHE_MAX,

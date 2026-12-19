@@ -1,5 +1,7 @@
+import { describe, expect, test, vi } from "bun:test";
+
 import { Hono } from "hono";
-import { describe, expect, test, vi } from "vitest";
+
 import type { AuthConfig } from "../../src/admin/auth-config.js";
 import { registerAuthRoutes } from "../../src/admin/auth-routes.js";
 import { signSession } from "../../src/admin/session.js";

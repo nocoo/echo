@@ -1,4 +1,5 @@
-import { beforeEach, describe, expect, test, vi } from "vitest";
+import { beforeEach, describe, expect, test, vi } from "bun:test";
+
 import { IpLocationDbProvider } from "../../../src/services/providers/ip-location-db.js";
 import { resetMmdbCache } from "../../../src/services/providers/mmdb.js";
 

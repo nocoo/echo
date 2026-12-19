@@ -1,4 +1,5 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "bun:test";
+
 import { globalCache } from "../../../src/services/ipdb.js";
 import { Ip2RegionProvider, parseRegion } from "../../../src/services/providers/ip2region.js";
 

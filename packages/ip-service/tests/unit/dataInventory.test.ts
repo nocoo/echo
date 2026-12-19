@@ -1,17 +1,16 @@
+import { afterEach, beforeEach, describe, expect, mock, setSystemTime, test, vi } from "bun:test";
 import { mkdtempSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
-const { openMock } = vi.hoisted(() => ({ openMock: vi.fn() }));
+const openMock = vi.fn();
 
-vi.mock("maxmind", () => ({
+mock.module("maxmind", () => ({
   default: { open: openMock },
 }));
 
-const { DATA_MANIFEST, readDataInventory, summarizeInventory } = await import(
-  "../../src/lib/dataInventory.js"
-);
+const { DATA_MANIFEST, readDataInventory, summarizeInventory } =
+  await import("../../src/lib/dataInventory.js");
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -157,8 +156,7 @@ describe("inventory summary", () => {
 
   test("aggregates with the newest file when ages are mixed", async () => {
     const now = Date.parse("2026-06-01T00:00:00.000Z");
-    vi.useFakeTimers({ toFake: ["Date"] });
-    vi.setSystemTime(now);
+    setSystemTime(now);
     try {
       writeAgedFile("ip2region_v4.xdb", DAY_MS, now);
       writeAgedFile("iplocate-asn.mmdb", 30 * DAY_MS, now);
@@ -169,14 +167,13 @@ describe("inventory summary", () => {
       expect(summary.stale).toBe(false);
       expect(summary.present).toBe(2);
     } finally {
-      vi.useRealTimers();
+      setSystemTime();
     }
   });
 
   test("keeps a file that is exactly seven days old fresh", async () => {
     const now = Date.parse("2026-06-01T00:00:00.000Z");
-    vi.useFakeTimers({ toFake: ["Date"] });
-    vi.setSystemTime(now);
+    setSystemTime(now);
     try {
       writeAgedFile("ip2region_v4.xdb", 7 * DAY_MS, now);
 
@@ -185,14 +182,13 @@ describe("inventory summary", () => {
       expect(summary.ageDays).toBe(7);
       expect(summary.stale).toBe(false);
     } finally {
-      vi.useRealTimers();
+      setSystemTime();
     }
   });
 
   test("marks a file that is one second past seven days stale", async () => {
     const now = Date.parse("2026-06-01T00:00:00.000Z");
-    vi.useFakeTimers({ toFake: ["Date"] });
-    vi.setSystemTime(now);
+    setSystemTime(now);
     try {
       writeAgedFile("ip2region_v4.xdb", 7 * DAY_MS + 1_000, now);
 
@@ -201,7 +197,7 @@ describe("inventory summary", () => {
       expect(summary.ageDays).toBe(7);
       expect(summary.stale).toBe(true);
     } finally {
-      vi.useRealTimers();
+      setSystemTime();
     }
   });
 });

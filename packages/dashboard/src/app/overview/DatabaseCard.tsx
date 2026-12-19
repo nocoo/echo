@@ -1,4 +1,5 @@
 import { Badge, LayerCard } from "@nocoo/basalt";
+
 import { FreshnessBar } from "../../components/visual/FreshnessBar";
 import { ProviderIcon } from "../../components/visual/ProviderIcon";
 import type { DatabaseEntry } from "../../lib/api";

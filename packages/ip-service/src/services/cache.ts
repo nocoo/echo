@@ -1,4 +1,5 @@
 import { LRUCache } from "lru-cache";
+
 import type { IpLocation } from "./ipProvider.js";
 
 export interface ProviderResult {

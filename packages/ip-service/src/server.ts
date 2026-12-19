@@ -1,6 +1,8 @@
 import path from "node:path";
+
 import type { Context } from "hono";
 import { Hono } from "hono";
+
 import { type AdminEnv, registerAdminRoutes } from "./admin/admin-routes.js";
 import { type AuthConfig, readAuthConfig } from "./admin/auth-config.js";
 import { registerAuthRoutes } from "./admin/auth-routes.js";
@@ -13,7 +15,7 @@ import {
 import { type DataAge, readDataAge } from "./lib/dataVersion.js";
 import { defaultStorePath, Store } from "./lib/store.js";
 import { version } from "./lib/version.js";
-import { type LookupResult, lookupIp } from "./services/ipLookup.js";
+import { lookupIp, type LookupResult } from "./services/ipLookup.js";
 import { extractClientIp } from "./utils/ip.js";
 
 type LookupFn = (ip: string | null, detail?: boolean) => Promise<LookupResult | null>;
@@ -61,7 +63,7 @@ export function createApp(lookup: LookupFn = lookupIp, options: AppOptions = {})
   app.get("/api/live", async (c) => {
     c.header("Cache-Control", "no-store");
 
-    let connected = false;
+    let connected: boolean;
     try {
       connected = (await lookup("1.1.1.1")) !== null;
     } catch {

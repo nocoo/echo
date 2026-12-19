@@ -1,4 +1,5 @@
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, test, vi } from "bun:test";
+
 import { ApiClient, ApiError, createApiClient, describeError } from "../../src/lib/api";
 
 interface Call {
@@ -217,7 +218,7 @@ describe("default fetch binding", () => {
       return Promise.resolve(
         Response.json({ authenticated: false, email: null, name: null, picture: null }),
       );
-    } as typeof fetch;
+    } as unknown as typeof fetch;
 
     try {
       const client = new ApiClient();

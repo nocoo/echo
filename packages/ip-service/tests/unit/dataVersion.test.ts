@@ -1,7 +1,8 @@
+import { afterEach, beforeEach, describe, expect, setSystemTime, test } from "bun:test";
 import { mkdtemp, rm, utimes, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
+
 import { readDataAge } from "../../src/lib/dataVersion.js";
 
 const NOW = new Date("2026-11-07T12:00:00.000Z");
@@ -22,12 +23,11 @@ async function touchDaysAgo(dir: string, name: string, days: number): Promise<vo
 }
 
 beforeEach(() => {
-  vi.useFakeTimers();
-  vi.setSystemTime(NOW);
+  setSystemTime(NOW);
 });
 
 afterEach(async () => {
-  vi.useRealTimers();
+  setSystemTime();
   await Promise.all(created.splice(0).map((dir) => rm(dir, { recursive: true, force: true })));
 });
 

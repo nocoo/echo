@@ -1,4 +1,5 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "bun:test";
+
 import { buildKeysViewModel, loadKeys } from "../../src/app/keys/use-keys";
 import { buildLookupViewModel, runLookup } from "../../src/app/lookup/use-lookup";
 import { buildOverviewViewModel, loadOverview } from "../../src/app/overview/use-overview";

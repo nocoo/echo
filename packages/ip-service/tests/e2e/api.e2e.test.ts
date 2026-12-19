@@ -1,17 +1,18 @@
-import { type ChildProcessByStdio, spawn } from "node:child_process";
+import { afterAll, beforeAll, describe, expect, test } from "bun:test";
+import { type ChildProcessByStdio, spawn, spawnSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { once } from "node:events";
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, rmSync } from "node:fs";
 import { mkdir, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import type { Readable } from "node:stream";
-import { afterAll, beforeAll, describe, expect, inject, test } from "vitest";
+
 import { writeFixtureDatabases } from "../fixtures/ipdb.js";
 
 type ServerProcess = ChildProcessByStdio<null, Readable, Readable>;
 
-const dashboardDir = inject("dashboardDir");
+let dashboardDir: string;
 
 async function waitForInstance(
   server: ServerProcess,
@@ -55,6 +56,17 @@ let tempRoot: string;
 let baseUrl: string;
 
 beforeAll(async () => {
+  dashboardDir = mkdtempSync(path.join(tmpdir(), "echo-http-dashboard-"));
+  const build = spawnSync("bun", ["run", "build", "--outDir", dashboardDir, "--emptyOutDir"], {
+    cwd: path.resolve(process.cwd(), "../dashboard"),
+    env: { ...process.env, NODE_ENV: "production" },
+    stdio: "inherit",
+  });
+  if (build.status !== 0) {
+    rmSync(dashboardDir, { recursive: true, force: true });
+    throw new Error(`dashboard build failed with status ${build.status}`);
+  }
+
   tempRoot = mkdtempSync(path.join(tmpdir(), "echo-e2e-"));
   const stateDir = path.join(tempRoot, "state");
   const spoolDir = path.join(tempRoot, "spool");
@@ -80,7 +92,7 @@ beforeAll(async () => {
 
   const port = await waitForInstance(server, instanceId);
   baseUrl = `http://127.0.0.1:${port}`;
-});
+}, 60_000);
 
 afterAll(async () => {
   if (server && server.exitCode === null) {
@@ -90,6 +102,9 @@ afterAll(async () => {
   }
   if (tempRoot) {
     await rm(tempRoot, { recursive: true, force: true });
+  }
+  if (dashboardDir) {
+    await rm(dashboardDir, { recursive: true, force: true });
   }
 });
 

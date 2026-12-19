@@ -7,7 +7,8 @@ Docs: [README](README.md) · [Docs Index](docs/README.md) · [Testing](docs/05-t
 
 - Local dev: `bun run dev` serves IP + console on `:7010` (`echo.dev.hexly.ai`); defaults `STATE_DIR=./state`, `DASHBOARD_DIR=packages/dashboard/dist`.
 - IP datasets: dev needs local DBs in `packages/ip-service/data/` or `IPDB_DIR` via `bun run --cwd packages/ip-service ipdb:update` (never committed).
-- Package checks: run `typecheck`, `test:coverage`, `test:e2e` via `--cwd packages/{ip-service,dashboard,collector}`; `collector` uses `cloudflare.config.ts` + `@cloudflare/vite-plugin` (`cf dev`, `cf workers types`, `cf build` → `.cloudflare/output`, `cf deploy --prebuilt --dry-run`), and its typecheck is local-only.
+- Package checks: run `typecheck` (`bun check --no-script`), `lint` (`bun lint --no-script --max-warnings=0`), `format` (`bun fmt --check --no-script`), `test:coverage` (`bun test`), `test:e2e` via `--cwd packages/{ip-service,dashboard,collector}` (or root `bun run check`); `collector` uses `cloudflare.config.ts` + `@cloudflare/vite-plugin` (`cf dev`, `cf workers types`, `cf build` → `.cloudflare/output`, `cf deploy --prebuilt --dry-run`), and its typecheck is local-only.
+- Hooks & config: Bun 1.5.0 native config lives in root `bunfig.toml` plus per-package `[test]` overrides in `packages/{ip-service,dashboard}/bunfig.toml`; zero-dep Git hooks live in `.githooks/{pre-commit,pre-push}` (`git config core.hooksPath .githooks`).
 - Release: authorized releases run `bun run --cwd packages/ip-service release` (`minor`/`major`/`-- --dry-run`); `main` push deploys Docker; verify `/api/live`.
 
 ## Invariants
@@ -28,7 +29,8 @@ Docs: [README](README.md) · [Docs Index](docs/README.md) · [Testing](docs/05-t
 Follows `system1-quality` ([quality-slots.yml](.github/workflows/quality-slots.yml); `quality / Z1: Gate` required on `main`, Docker CD `D1`–`D5` via [pipeline.yml](.github/workflows/pipeline.yml)).
 
 - `L2 Runtime`: `N/A` (covered by `L1`/`L3`); `P1 Package`: `N/A` (private monorepo).
-- `L1` enforces >=80% on `ip-service` (`src/**`, excl. `index.ts`/`version.ts`) and `dashboard` (`src/lib/**`, `src/app/**/use-*.ts`).
+- `L1` runs `bun test --coverage` via `base-ci` `bun-test` (`lcov_gate.ts`) enforcing aggregate >=90% lines/functions on `ip-service` (excl. `index.ts`/`ipProvider.ts`/`version.ts`) and `dashboard` (excl. `tests/unit/setup.ts`/`src/components/**`/`src/app/**/*.tsx`/`src/main.tsx`); `source-globs` is omitted because L3/L4-only files sit outside L1, and Bun LCOV emits no `BRF/BRH` branch records.
+- `S2` (`bun lint` / `bun fmt`) replaces Biome without `css/*`, `html/*`, `performance/noDelete`, or `security/noSecrets` rules (`G1` `gitleaks` covers secrets); `[fmt].ignorePatterns` excludes Markdown, TOML, YAML, `bun.lock`, workflows, coverage, dist, data, and `.cloudflare`.
 - `Collector` checks, Go `dns-probe` tests/OSV, `SwiftBar` coverage, and DNS/client E2E are `planned`; signed-in avatar and docs alignment are `manual`.
 
 ## Resources & Isolation

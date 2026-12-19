@@ -2,6 +2,7 @@ import { ProjectLinks } from "@nocoo/basalt/components/app-header";
 import { LoginBadge, LoginProviderButton, LoginScreen } from "@nocoo/basalt/components/login-badge";
 import { ThemeToggle } from "@nocoo/basalt/components/theme-toggle";
 import { useSearchParams } from "react-router";
+
 import { Logo } from "../../components/Logo";
 import { SITE_NAME } from "../../lib/navigation";
 

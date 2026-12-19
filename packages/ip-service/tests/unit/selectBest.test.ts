@@ -1,4 +1,5 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "bun:test";
+
 import type { ProviderResult } from "../../src/services/cache.js";
 import type { IpLocation } from "../../src/services/ipProvider.js";
 import { selectBest } from "../../src/services/selectBest.js";

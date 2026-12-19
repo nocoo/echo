@@ -1,4 +1,5 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "bun:test";
+
 import type { DatabaseEntry, IpLocation, ProviderResult } from "../../src/lib/api";
 import {
   flagForCountry,

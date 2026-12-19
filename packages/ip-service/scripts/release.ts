@@ -22,10 +22,11 @@ import { spawn } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve as pathResolve } from "node:path";
 import * as readline from "node:readline";
+
 import {
   bumpVersion,
-  type Commit,
   classifyCommits,
+  type Commit,
   formatChangelogSection,
 } from "./release-utils.js";
 

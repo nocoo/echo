@@ -19,8 +19,9 @@ import { PageHeader } from "@nocoo/basalt/components/page-header";
 import { KeyRound } from "@nocoo/basalt/icons";
 import type { FormEvent } from "react";
 import { useState } from "react";
+
 import { StatusDot } from "../../components/visual/StatusDot";
-import { type ApiKey, apiClient } from "../../lib/api";
+import { apiClient, type ApiKey } from "../../lib/api";
 import { formatTimestamp } from "../../lib/format";
 import { statusTone } from "../../lib/visual";
 import { useKeys } from "./use-keys";

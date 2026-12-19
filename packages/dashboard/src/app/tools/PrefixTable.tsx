@@ -8,6 +8,7 @@ import {
   TableHeader,
   TableRow,
 } from "@nocoo/basalt/components/table";
+
 import type { PrefixRow } from "../../lib/ip-math";
 
 export function PrefixTable({

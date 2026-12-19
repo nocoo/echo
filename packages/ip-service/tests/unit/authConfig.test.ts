@@ -1,4 +1,5 @@
-import { afterEach, describe, expect, test } from "vitest";
+import { afterEach, describe, expect, test } from "bun:test";
+
 import { isEmailAllowed, readAuthConfig } from "../../src/admin/auth-config.js";
 
 const touched: string[] = [];

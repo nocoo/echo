@@ -1,8 +1,10 @@
+import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
+
 import { Hono } from "hono";
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
+
 import type { AdminDeps, AdminEnv } from "../../src/admin/admin-routes.js";
 import { registerAdminRoutes } from "../../src/admin/admin-routes.js";
 import type { AuthConfig } from "../../src/admin/auth-config.js";

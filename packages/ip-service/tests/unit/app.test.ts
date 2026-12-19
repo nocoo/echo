@@ -1,4 +1,5 @@
-import { describe, expect, test } from "vitest";
+import { describe, expect, test } from "bun:test";
+
 import { signSession } from "../../src/admin/session.js";
 import { Store } from "../../src/lib/store.js";
 import { createApp } from "../../src/server.js";

@@ -1,5 +1,7 @@
+import { afterEach, describe, expect, test, vi } from "bun:test";
+
 import { act, renderHook } from "@testing-library/react";
-import { afterEach, describe, expect, test, vi } from "vitest";
+
 import { isMobileViewport, useIsMobile } from "../../src/lib/use-is-mobile";
 
 const listeners = new Set<() => void>();

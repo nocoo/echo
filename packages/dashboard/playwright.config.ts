@@ -2,6 +2,7 @@ import { mkdtempSync } from "node:fs";
 import { createServer } from "node:net";
 import { tmpdir } from "node:os";
 import path from "node:path";
+
 import { defineConfig } from "@playwright/test";
 
 if (!process.env.ECHO_E2E_PORT) {

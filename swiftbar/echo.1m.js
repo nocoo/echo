@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-/* global fetch, performance, console */
 // <xbar.title>Echo IP Latency</xbar.title>
 // <xbar.version>1.0</xbar.version>
 // <xbar.author>nocoo</xbar.author>
@@ -13,8 +12,10 @@ const API_URL = "https://echo.nocoo.cloud/api/ip";
 function flagEmoji(code) {
   if (!code || code.length !== 2) return "🏳️";
   const upper = code.toUpperCase();
-  return String.fromCodePoint(upper.charCodeAt(0) + 127397) +
-    String.fromCodePoint(upper.charCodeAt(1) + 127397);
+  return (
+    String.fromCodePoint(upper.charCodeAt(0) + 127397) +
+    String.fromCodePoint(upper.charCodeAt(1) + 127397)
+  );
 }
 
 function latencyColor(ms) {

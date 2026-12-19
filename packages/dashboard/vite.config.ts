@@ -1,7 +1,8 @@
 import tailwindcss from "@tailwindcss/vite";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vite";
-import ipServicePackage from "../ip-service/package.json";
+
+import ipServicePackage from "../ip-service/package.json" with { type: "json" };
 
 export default defineConfig({
   base: "/admin/",

@@ -1,7 +1,8 @@
+import { afterEach, beforeEach, describe, expect, test } from "bun:test";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
-import { afterEach, beforeEach, describe, expect, test } from "vitest";
+
 import { defaultStateDir, defaultStorePath, hashApiKey, Store } from "../../src/lib/store.js";
 
 let workDir: string;

@@ -1,5 +1,6 @@
 import { LayerCard } from "@nocoo/basalt";
 import { Skeleton } from "@nocoo/basalt/components/skeleton";
+
 import type { PageVariant } from "../lib/navigation";
 import { CardSkeleton } from "./card-skeleton";
 
