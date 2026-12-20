@@ -1,4 +1,4 @@
-import { ContentIsland, SidebarDrawer, toast } from "@nocoo/basalt";
+import { ContentIsland, SidebarDrawer, SidebarProvider, toast } from "@nocoo/basalt";
 import { AppHeader, AppHeaderMenuButton, ProjectLinks } from "@nocoo/basalt/components/app-header";
 import { AppMain, AppShell, AppSkipLink } from "@nocoo/basalt/components/app-shell";
 import { LoadingScreen } from "@nocoo/basalt/components/loading-screen";
@@ -12,7 +12,7 @@ import type { MeResponse } from "../lib/api";
 import { apiClient, describeError } from "../lib/api";
 import { resolvePageContext } from "../lib/navigation";
 import { useIsMobile } from "../lib/use-is-mobile";
-import { AppSidebar, PersistedSidebarProvider } from "./AppSidebar";
+import { AppSidebar } from "./AppSidebar";
 import { MobileNavProvider, useMobileNav } from "./mobile-nav-context";
 
 type AuthState = "loading" | "anonymous" | "authenticated";
@@ -97,9 +97,9 @@ function AppFrameShell() {
       <AppSkipLink>跳到主内容</AppSkipLink>
 
       {!isMobile ? (
-        <PersistedSidebarProvider>
+        <SidebarProvider storageKey="echo:sidebar-collapsed">
           <AppSidebar user={user} onSignOut={handleSignOut} />
-        </PersistedSidebarProvider>
+        </SidebarProvider>
       ) : null}
 
       {isMobile ? (
@@ -111,15 +111,13 @@ function AppFrameShell() {
           title="导航菜单"
           description="浏览 Echo 管理台页面"
         >
-          <PersistedSidebarProvider>
-            <AppSidebar
-              variant="mobile"
-              user={user}
-              onSignOut={handleSignOut}
-              onNavigate={() => setMobileOpen(false)}
-              onDismiss={() => setMobileOpen(false)}
-            />
-          </PersistedSidebarProvider>
+          <AppSidebar
+            variant="mobile"
+            user={user}
+            onSignOut={handleSignOut}
+            onNavigate={() => setMobileOpen(false)}
+            onDismiss={() => setMobileOpen(false)}
+          />
         </SidebarDrawer>
       ) : null}
 
