@@ -1,5 +1,10 @@
 # Changelog
 
+## [v2.1.36] - 2026-12-20
+
+### Changed
+- Upgrade `@nocoo/basalt` to `^3.7.0`, remove the `[data-slot="sheet-close"]` CSS hide hack, replace `PersistedSidebarProvider` with `<SidebarProvider storageKey="echo:sidebar-collapsed">` (removing the redundant inner provider in `SidebarDrawer`), and adopt structured `SidebarItem` rows.
+
 ## [v2.1.35] - 2026-12-19
 
 ### Changed
