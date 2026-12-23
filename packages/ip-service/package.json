@@ -21,7 +21,7 @@
     "typecheck": "bun check --no-script"
   },
   "dependencies": {
-    "hono": "4.13.23",
+    "hono": "4.13.26",
     "ip2region.js": "3.2.2",
     "jose": "6.3.1",
     "lru-cache": "11.6.0",
