@@ -19,7 +19,7 @@ export function ProviderIcon({ provider, size = "md" }: { provider: string; size
       className={`inline-flex shrink-0 items-center justify-center ${box} ${accent.surface} text-basalt-foreground`}
     >
       <Icon
-        className={size === "sm" ? "h-3.5 w-3.5" : "h-4 w-4"}
+        className={size === "sm" ? "size-basalt-icon" : "size-basalt-icon-lg"}
         strokeWidth={1.5}
         aria-hidden="true"
       />

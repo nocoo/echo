@@ -19,7 +19,7 @@ export function LatencyDots({
 
   if (!isKnownLatency(latencyMs)) {
     return (
-      <div className="flex items-center gap-basalt-space-sm">
+      <div className="flex items-center gap-basalt-space-lg">
         <span className="text-basalt-xs text-basalt-muted-foreground">—</span>
       </div>
     );
@@ -28,11 +28,11 @@ export function LatencyDots({
   const filled = latencyBucket(latencyMs);
 
   return (
-    <div className="flex items-center gap-basalt-space-sm">
+    <div className="flex items-center gap-basalt-space-lg">
       <span
         role="img"
         aria-label="圆点数量表示本次查询的本地耗时，不是探测历史"
-        className="flex gap-basalt-space-xs"
+        className="flex gap-basalt-space-sm"
       >
         {DOT_KEYS.slice(0, LATENCY_DOT_COUNT).map((key, index) => (
           <span
