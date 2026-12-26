@@ -138,6 +138,7 @@ function AppFrameShell() {
           breadcrumbs={headerBreadcrumbs}
           breadcrumbsLabel="面包屑导航"
           title={page.title}
+          titleAs="span"
           actions={
             <>
               <ProjectLinks github="nocoo/echo" hexly="echo" name="Echo" />

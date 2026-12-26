@@ -39,11 +39,8 @@ const MUTED_ACCENT: ProviderAccent = { surface: "bg-basalt-muted" };
 
 const TONE_CLASSES: Record<StatusTone, ToneClasses> = {
   success: { dot: "bg-basalt-success", text: "text-basalt-success" },
-  warning: { dot: "bg-basalt-tag-warning-foreground", text: "text-basalt-tag-warning-foreground" },
-  destructive: {
-    dot: "bg-basalt-tag-danger-foreground",
-    text: "text-basalt-tag-danger-foreground",
-  },
+  warning: { dot: "bg-basalt-warning", text: "text-basalt-warning" },
+  destructive: { dot: "bg-basalt-danger", text: "text-basalt-danger" },
   muted: { dot: "bg-basalt-muted-foreground", text: "text-basalt-muted-foreground" },
 };
 

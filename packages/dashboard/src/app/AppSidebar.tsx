@@ -47,7 +47,7 @@ function EchoSidebarBody({ variant, onNavigate, onDismiss, user, onSignOut }: Ap
   const avatar = (
     <Avatar>
       {user?.picture ? <AvatarImage src={user.picture} alt="" /> : null}
-      <AvatarFallback className="text-basalt-sm">{display.initials}</AvatarFallback>
+      <AvatarFallback>{display.initials}</AvatarFallback>
     </Avatar>
   );
 
