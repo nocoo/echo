@@ -1,4 +1,5 @@
 import { Button, Tooltip, TooltipContent, TooltipTrigger } from "@nocoo/basalt";
+import { Banner } from "@nocoo/basalt/components/banner";
 import { PageHeader } from "@nocoo/basalt/components/page-header";
 import { StatCard, StatGrid } from "@nocoo/basalt/components/stat-card";
 import { Clock3, Database, HardDrive, KeyRound } from "@nocoo/basalt/icons";
@@ -45,37 +46,33 @@ export default function OverviewPage() {
         }
       />
 
-      {error ? (
-        <p className="rounded-basalt-md bg-basalt-danger-tint px-basalt-space-md py-basalt-space-sm text-basalt-sm text-basalt-danger">
-          {error}
-        </p>
-      ) : null}
+      {error ? <Banner tone="danger" role="alert" description={error} /> : null}
 
       <div className="hidden md:grid md:grid-cols-2 md:gap-basalt-layout xl:grid-cols-4">
         <StatCard
           label="数据年龄"
           value={metrics[0]?.value ?? "—"}
           subtitle="超过 7 天视为陈旧"
-          icon={<Clock3 className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />}
+          icon={<Clock3 strokeWidth={1.5} aria-hidden="true" />}
           iconColor={tone.text}
         />
         <StatCard
           label="数据库"
           value={metrics[1]?.value ?? "—"}
           subtitle={stats ? `${stats.missingCount} 个缺失` : undefined}
-          icon={<Database className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />}
+          icon={<Database strokeWidth={1.5} aria-hidden="true" />}
         />
         <StatCard
           label="总大小"
           value={metrics[2]?.value ?? "—"}
           subtitle="已安装文件合计"
-          icon={<HardDrive className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />}
+          icon={<HardDrive strokeWidth={1.5} aria-hidden="true" />}
         />
         <StatCard
           label="有效 key"
           value={metrics[3]?.value ?? "—"}
           subtitle={stats ? `共 ${stats.keyCount} 个` : undefined}
-          icon={<KeyRound className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />}
+          icon={<KeyRound strokeWidth={1.5} aria-hidden="true" />}
         />
       </div>
 

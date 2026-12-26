@@ -20,9 +20,9 @@ export function PrefixTable({
 }) {
   return (
     <LayerCard padding="none">
-      <div className="overflow-x-auto">
-        <Table className="min-w-[34rem]">
-          <TableCaption className="px-basalt-space-md py-basalt-space-sm text-left text-basalt-xs text-basalt-muted-foreground">
+      <div className="overflow-x-auto" data-basalt-table-container="" data-edge="attached">
+        <Table className="min-w-xl">
+          <TableCaption className="text-start">
             每个前缀下的网络地址、广播地址与可用主机数
           </TableCaption>
           <TableHeader>
@@ -44,7 +44,7 @@ export function PrefixTable({
                   aria-current={active ? "true" : undefined}
                 >
                   <TableHead scope="row">
-                    <span className="flex items-center gap-basalt-space-xs">
+                    <span className="flex items-center gap-basalt-space-sm">
                       {active ? (
                         <span aria-hidden="true" className="text-basalt-foreground">
                           ●

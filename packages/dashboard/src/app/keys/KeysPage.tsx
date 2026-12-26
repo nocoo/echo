@@ -11,10 +11,12 @@ import {
   Field,
   Input,
   LayerCard,
-  toast,
   useConfirm,
 } from "@nocoo/basalt";
+import { Banner } from "@nocoo/basalt/components/banner";
+import { ClipboardText } from "@nocoo/basalt/components/clipboard-text";
 import { DataTable, type DataTableColumn } from "@nocoo/basalt/components/data-table";
+import { Empty } from "@nocoo/basalt/components/empty";
 import { PageHeader } from "@nocoo/basalt/components/page-header";
 import { KeyRound } from "@nocoo/basalt/icons";
 import type { FormEvent } from "react";
@@ -45,7 +47,7 @@ export default function KeysPage() {
       id: "status",
       header: "状态",
       accessor: (row) => (
-        <span className="flex items-center gap-basalt-space-xs">
+        <span className="flex items-center gap-basalt-space-sm">
           <StatusDot tone={statusTone(row.status === "active" ? "ok" : "idle")} />
           <Badge tone={row.status === "active" ? "success" : "neutral"}>
             {row.status === "active" ? "有效" : "已撤销"}
@@ -101,14 +103,6 @@ export default function KeysPage() {
     setName("");
   };
 
-  const copySecret = () => {
-    if (!secret) return;
-    void navigator.clipboard
-      .writeText(secret)
-      .then(() => toast.success("密钥已复制"))
-      .catch(() => toast.danger("复制失败，请手动选择"));
-  };
-
   const closeDialog = () => {
     if (creating) return;
     setDialogOpen(false);
@@ -124,23 +118,22 @@ export default function KeysPage() {
         actions={<Button onClick={() => setDialogOpen(true)}>新建 key</Button>}
       />
 
-      {error ? (
-        <p className="rounded-basalt-md bg-basalt-danger-tint px-basalt-space-md py-basalt-space-sm text-basalt-sm text-basalt-danger">
-          {error}
-        </p>
-      ) : null}
+      {error ? <Banner tone="danger" role="alert" description={error} /> : null}
 
-      <LayerCard>
+      <LayerCard padding="none">
         <DataTable
+          edge="attached"
           aria-label="API key 列表"
           data={model?.keys ?? []}
           columns={columns}
           loading={loading}
           empty={
-            <span className="flex flex-col items-center gap-basalt-space-xs text-basalt-muted-foreground">
-              <KeyRound className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
-              <span>还没有 API key，新建一个即可查询指定地址。</span>
-            </span>
+            <Empty
+              size="sm"
+              icon={<KeyRound strokeWidth={1.5} aria-hidden="true" />}
+              title="还没有 API key"
+              description="新建一个即可查询指定地址。"
+            />
           }
           getRowId={(row) => row.id}
         />
@@ -163,14 +156,7 @@ export default function KeysPage() {
           </DialogHeader>
 
           {secret ? (
-            <div className="space-y-basalt-layout">
-              <code className="block break-all rounded-basalt-md bg-basalt-secondary px-basalt-space-md py-basalt-space-sm font-mono text-basalt-sm">
-                {secret}
-              </code>
-              <Button variant="outline" onClick={copySecret}>
-                复制密钥
-              </Button>
-            </div>
+            <ClipboardText text={secret} copyLabel="复制密钥" className="w-full justify-between" />
           ) : (
             <form className="space-y-basalt-layout" onSubmit={submit}>
               <Field label="名称" htmlFor="key-name" required>

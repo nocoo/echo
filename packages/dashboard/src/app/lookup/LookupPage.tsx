@@ -1,4 +1,5 @@
 import { Button, Field, Input, LayerCard } from "@nocoo/basalt";
+import { Banner } from "@nocoo/basalt/components/banner";
 import { PageHeader } from "@nocoo/basalt/components/page-header";
 import { Search } from "@nocoo/basalt/icons";
 import type { FormEvent } from "react";
@@ -41,12 +42,12 @@ export default function LookupPage() {
           <Button
             type="submit"
             loading={loading}
-            icon={<Search className="h-4 w-4" strokeWidth={1.5} aria-hidden="true" />}
+            icon={<Search strokeWidth={1.5} aria-hidden="true" />}
           >
             查询
           </Button>
         </form>
-        <div className="mt-basalt-space-sm flex flex-wrap items-center gap-basalt-space-sm">
+        <div className="mt-basalt-layout-sm flex flex-wrap items-center gap-basalt-space-lg">
           <span className="text-basalt-xs text-basalt-muted-foreground">示例</span>
           {EXAMPLES.map((example) => (
             <Button key={example} variant="outline" size="sm" onClick={() => setIp(example)}>
@@ -56,11 +57,7 @@ export default function LookupPage() {
         </div>
       </LayerCard>
 
-      {error ? (
-        <p className="rounded-basalt-md bg-basalt-danger-tint px-basalt-space-md py-basalt-space-sm text-basalt-sm text-basalt-danger">
-          {error}
-        </p>
-      ) : null}
+      {error ? <Banner tone="danger" role="alert" description={error} /> : null}
 
       {loading && !model ? <LookupResultSkeleton /> : null}
 
