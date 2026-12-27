@@ -41,8 +41,7 @@ jobs:
       deploy-directory: /data/echo
       remote-verify-command: |
         for i in 1 2 3 4 5 6 7 8 9 10; do
-          if docker exec echo-app bun -e \
-            'fetch("http://127.0.0.1:7010/api/live").then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))' 2>/dev/null; then
+          if docker exec echo-app /app/echo --healthcheck 2>/dev/null; then
             echo "✅ echo-api responding on :7010"
             break
           fi
@@ -51,14 +50,13 @@ jobs:
           if [ "$i" = "10" ]; then echo "❌ echo-api failed to come up"; docker logs --tail 80 echo-app; exit 1; fi
         done
         for i in 1 2 3 4 5 6 7 8 9 10; do
-          if docker exec echo-app test -f /app/packages/dashboard/dist/index.html \
-            && docker exec echo-app bun -e 'const r=await fetch("http://127.0.0.1:7010/admin"); process.exit(r.status===200?0:1)' 2>/dev/null; then
+          if docker exec echo-app /app/echo --check-dashboard 2>/dev/null; then
             echo "✅ dashboard served on /admin"
             break
           fi
           echo "attempt $i: dashboard not ready yet"
           sleep 3
-          if [ "$i" = "10" ]; then echo "❌ dashboard missing from the image"; docker exec echo-app ls -la /app/packages/dashboard/dist || true; exit 1; fi
+          if [ "$i" = "10" ]; then echo "❌ dashboard missing from the image"; docker logs --tail 80 echo-app; exit 1; fi
         done
       verify-command: |
         (

@@ -9,6 +9,7 @@ coveragePathIgnorePatterns = [
   "**/*.test.ts",
   "**/tests/fixtures/**",
   "src/index.ts",
+  "src/container-main.ts",
   "src/services/ipProvider.ts",
   "src/lib/version.ts",
 ]

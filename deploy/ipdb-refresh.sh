@@ -19,8 +19,7 @@ docker run --rm \
   --user "$(id -u):$(id -g)" \
   -e IPDB_DIR=/data \
   -v "$STAGING":/data \
-  -w /app/packages/ip-service \
-  "$IMAGE" bun run scripts/ipdb-fetch.ts --verify
+  "$IMAGE" ipdb-fetch --verify
 
 for file in "$STAGING"/*; do
   mv -f "$file" "$DATA_DIR/"
@@ -28,5 +27,10 @@ done
 find "$STAGING" -mindepth 1 -delete
 
 docker restart "$CONTAINER"
-docker exec "$CONTAINER" bun -e \
-  'fetch("http://127.0.0.1:7010/api/live").then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))'
+for i in 1 2 3 4 5; do
+  if docker exec "$CONTAINER" /app/echo --healthcheck; then
+    exit 0
+  fi
+  sleep 1
+done
+exit 1
