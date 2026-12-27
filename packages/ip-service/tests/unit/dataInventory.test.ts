@@ -1,33 +1,50 @@
-import { afterEach, beforeEach, describe, expect, mock, setSystemTime, test, vi } from "bun:test";
+import { afterEach, beforeEach, describe, expect, setSystemTime, test } from "bun:test";
 import { mkdtempSync, rmSync, utimesSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 
-const openMock = vi.fn();
-
-mock.module("maxmind", () => ({
-  default: { open: openMock },
-}));
-
-const { DATA_MANIFEST, readDataInventory, summarizeInventory } =
-  await import("../../src/lib/dataInventory.js");
+import {
+  DATA_MANIFEST,
+  parseMmdbBuildDate,
+  readDataInventory,
+  summarizeInventory,
+} from "../../src/lib/dataInventory.js";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+const MMDB_MARKER = Buffer.from("abcdef4d61784d696e642e636f6d", "hex");
+const BUILD_EPOCH_KEY = Buffer.concat([Buffer.from([0x4b]), Buffer.from("build_epoch")]);
 
 let dataDir: string;
 
+function makeMmdbWithUint64Epoch(epochSeconds: number): Buffer {
+  const value = Buffer.alloc(8);
+  value.writeBigUInt64BE(BigInt(epochSeconds));
+  // Extended type 9 (uint64): control byte = (0 << 5) | 8 = 0x08, extended byte = 9 - 7 = 0x02
+  return Buffer.concat([
+    Buffer.from("dummy-tree-payload"),
+    MMDB_MARKER,
+    Buffer.from([0xe1]),
+    BUILD_EPOCH_KEY,
+    Buffer.from([0x08, 0x02]),
+    value,
+  ]);
+}
+
+function makeMmdbWithUint32Epoch(epochSeconds: number): Buffer {
+  const value = Buffer.alloc(4);
+  value.writeUInt32BE(epochSeconds);
+  // Type 6 (uint32): control byte = (6 << 5) | 4 = 0xc4
+  return Buffer.concat([
+    MMDB_MARKER,
+    Buffer.from([0xe1]),
+    BUILD_EPOCH_KEY,
+    Buffer.from([0xc4]),
+    value,
+  ]);
+}
+
 beforeEach(() => {
   dataDir = mkdtempSync(path.join(tmpdir(), "echo-data-"));
-  openMock.mockReset();
-  openMock.mockImplementation(async (filePath: string) => {
-    if (filePath.endsWith("circl-country-asn.mmdb")) {
-      throw new Error("not a mmdb file");
-    }
-    if (filePath.endsWith("iplocate-country.mmdb")) {
-      return { metadata: { buildEpoch: 1_700_000_000 } };
-    }
-    return { metadata: { buildEpoch: new Date("2026-01-02T03:04:05.000Z") } };
-  });
 });
 
 afterEach(() => {
@@ -41,6 +58,38 @@ function writeAgedFile(name: string, ageMs: number, now: number): void {
   utimesSync(file, at, at);
 }
 
+describe("parseMmdbBuildDate", () => {
+  test("parses uint64 build_epoch from MMDB metadata tail", () => {
+    const epoch = Math.floor(Date.parse("2026-01-02T03:04:05.000Z") / 1000);
+    expect(parseMmdbBuildDate(makeMmdbWithUint64Epoch(epoch))).toBe("2026-01-02");
+  });
+
+  test("parses uint32 build_epoch from synthetic MMDB fixtures", () => {
+    const epoch = Math.floor(Date.parse("2026-05-06T00:00:00.000Z") / 1000);
+    expect(parseMmdbBuildDate(makeMmdbWithUint32Epoch(epoch))).toBe("2026-05-06");
+  });
+
+  test("returns null for missing marker, missing key, truncated or non-integer values", () => {
+    expect(parseMmdbBuildDate(Buffer.from("plain text"))).toBeNull();
+    expect(parseMmdbBuildDate(MMDB_MARKER)).toBeNull();
+    expect(parseMmdbBuildDate(Buffer.concat([MMDB_MARKER, BUILD_EPOCH_KEY]))).toBeNull();
+    // Extended type truncated before type byte
+    expect(
+      parseMmdbBuildDate(Buffer.concat([MMDB_MARKER, BUILD_EPOCH_KEY, Buffer.from([0x04])])),
+    ).toBeNull();
+    // UTF-8 string value instead of integer
+    expect(
+      parseMmdbBuildDate(
+        Buffer.concat([MMDB_MARKER, BUILD_EPOCH_KEY, Buffer.from([0x42]), Buffer.from("hi")]),
+      ),
+    ).toBeNull();
+    // Truncated uint32 payload
+    expect(
+      parseMmdbBuildDate(Buffer.concat([MMDB_MARKER, BUILD_EPOCH_KEY, Buffer.from([0xc4, 0x01])])),
+    ).toBeNull();
+  });
+});
+
 describe("data inventory", () => {
   test("reports every manifest entry as missing when the directory is empty", async () => {
     const entries = await readDataInventory(dataDir);
@@ -53,9 +102,10 @@ describe("data inventory", () => {
     expect(entries.every((entry) => entry.buildDate === null)).toBe(true);
   });
 
-  test("describes present files with their own age", async () => {
+  test("describes present files with their own age and build date", async () => {
+    const epoch = Math.floor(Date.parse("2026-01-02T03:04:05.000Z") / 1000);
     writeFileSync(path.join(dataDir, "ip2region_v4.xdb"), "xdb");
-    writeFileSync(path.join(dataDir, "iplocate-asn.mmdb"), "mmdb");
+    writeFileSync(path.join(dataDir, "iplocate-asn.mmdb"), makeMmdbWithUint64Epoch(epoch));
 
     const entries = await readDataInventory(dataDir);
     const byName = new Map(entries.map((entry) => [entry.filename, entry]));
@@ -87,22 +137,16 @@ describe("data inventory", () => {
     expect(xdb?.status).toBe("stale");
   });
 
-  test("keeps the build date empty when the mmdb cannot be read", async () => {
+  test("keeps the build date empty when the mmdb is broken or empty", async () => {
     writeFileSync(path.join(dataDir, "circl-country-asn.mmdb"), "broken");
+    writeFileSync(path.join(dataDir, "iplocate-country.mmdb"), "");
 
     const entries = await readDataInventory(dataDir);
     const circl = entries.find((entry) => entry.filename === "circl-country-asn.mmdb");
+    const country = entries.find((entry) => entry.filename === "iplocate-country.mmdb");
 
     expect(circl?.buildDate).toBeNull();
     expect(circl?.status).toBe("ok");
-  });
-
-  test("keeps the build date empty when the build epoch is not a date", async () => {
-    writeFileSync(path.join(dataDir, "iplocate-country.mmdb"), "mmdb");
-
-    const entries = await readDataInventory(dataDir);
-    const country = entries.find((entry) => entry.filename === "iplocate-country.mmdb");
-
     expect(country?.buildDate).toBeNull();
   });
 

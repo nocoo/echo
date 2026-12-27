@@ -1,7 +1,5 @@
-import { stat } from "node:fs/promises";
+import { open, stat } from "node:fs/promises";
 import path from "node:path";
-
-import maxmind from "maxmind";
 
 import { DATA_MAX_AGE_DAYS } from "./dataVersion.js";
 
@@ -30,6 +28,10 @@ export interface DataInventorySummary {
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
+const MMDB_METADATA_MAX_BYTES = 128 * 1024;
+const MMDB_METADATA_MARKER = Buffer.from("abcdef4d61784d696e642e636f6d", "hex");
+// MMDB UTF-8 string encoding: (type 2 << 5) | 11 = 0x4b, followed by "build_epoch".
+const MMDB_BUILD_EPOCH_KEY = Buffer.concat([Buffer.from([0x4b]), Buffer.from("build_epoch")]);
 
 export const DATA_MANIFEST: readonly DataManifestEntry[] = [
   {
@@ -122,7 +124,9 @@ async function readEntry(dir: string, manifest: DataManifestEntry): Promise<Data
       size: stats.size,
       modifiedAt: new Date(stats.mtimeMs).toISOString(),
       ageDays,
-      buildDate: manifest.filename.endsWith(".mmdb") ? await readBuildDate(filePath) : null,
+      buildDate: manifest.filename.endsWith(".mmdb")
+        ? await readBuildDate(filePath, stats.size)
+        : null,
       status: ageMs > DATA_MAX_AGE_DAYS * DAY_MS ? "stale" : "ok",
     };
   } catch {
@@ -138,13 +142,55 @@ async function readEntry(dir: string, manifest: DataManifestEntry): Promise<Data
   }
 }
 
-async function readBuildDate(filePath: string): Promise<string | null> {
+export function parseMmdbBuildDate(tail: Buffer): string | null {
+  const markerOffset = tail.lastIndexOf(MMDB_METADATA_MARKER);
+  if (markerOffset < 0) return null;
+
+  const metaStart = markerOffset + MMDB_METADATA_MARKER.length;
+  const keyOffset = tail.indexOf(MMDB_BUILD_EPOCH_KEY, metaStart);
+  if (keyOffset < 0) return null;
+
+  let cursor = keyOffset + MMDB_BUILD_EPOCH_KEY.length;
+  if (cursor >= tail.length) return null;
+
+  const ctrl = tail[cursor++]!;
+  let type = ctrl >> 5;
+  const size = ctrl & 0x1f;
+  if (type === 0) {
+    if (cursor >= tail.length) return null;
+    type = 7 + tail[cursor++]!;
+  }
+
+  // MaxMind spec uses uint64 (type 9); synthetic fixtures may use uint32 (type 6) or uint16 (type 5).
+  if ((type !== 5 && type !== 6 && type !== 9) || size > 8 || cursor + size > tail.length) {
+    return null;
+  }
+
+  let epoch = 0n;
+  for (let i = 0; i < size; i++) {
+    epoch = (epoch << 8n) | BigInt(tail[cursor + i]!);
+  }
+
+  const ms = Number(epoch) * 1000;
+  if (!Number.isFinite(ms)) return null;
+  const date = new Date(ms);
+  return Number.isNaN(date.getTime()) ? null : date.toISOString().slice(0, 10);
+}
+
+async function readBuildDate(filePath: string, fileSize: number): Promise<string | null> {
+  if (fileSize <= 0) return null;
+  const readLength = Math.min(fileSize, MMDB_METADATA_MAX_BYTES);
+  const start = fileSize - readLength;
+
+  let handle: Awaited<ReturnType<typeof open>> | undefined;
   try {
-    const reader = await maxmind.open(filePath);
-    const buildEpoch = reader.metadata.buildEpoch;
-    if (!(buildEpoch instanceof Date)) return null;
-    return buildEpoch.toISOString().slice(0, 10);
+    handle = await open(filePath, "r");
+    const tail = Buffer.allocUnsafe(readLength);
+    const { bytesRead } = await handle.read(tail, 0, readLength, start);
+    return parseMmdbBuildDate(tail.subarray(0, bytesRead));
   } catch {
     return null;
+  } finally {
+    await handle?.close();
   }
 }
