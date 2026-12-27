@@ -1,5 +1,20 @@
 # Changelog
 
+## [v2.1.37] - 2026-12-27
+
+### Changed
+- Switch to bun aot distroless
+- Use xdb vector index
+- Normalize page spacing, banners, attached tables, and danger tokens
+- Migrate visual badges, progress bar, and card spacing to Basalt 3.10 primitives
+- Normalize basalt shell, forwardRef link adapter, and semantic tones
+- Bump @nocoo/basalt to ^3.10.0
+- Bump @nocoo/basalt to ^3.8.0
+- Bump base-ci to v2026.29
+
+### Fixed
+- Bump vulnerable hono/es-toolkit for G2 OSV check
+
 ## [v2.1.36] - 2026-12-20
 
 ### Changed
