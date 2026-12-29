@@ -61,7 +61,7 @@ jobs:
       verify-command: |
         (
         set -e
-        expected="v$(jq -r .version packages/ip-service/package.json)"
+        expected="$(jq -r .version packages/ip-service/package.json)"
         for i in 1 2 3 4 5 6; do
           status=$(curl -sS -o /tmp/echo-live.json -w "%{http_code}" --max-time 20 https://echo.nocoo.cloud/api/live || true)
           echo "attempt $i: HTTP $status"

@@ -18,7 +18,7 @@ Docs: [README](README.md) · [Docs Index](docs/README.md) · [Testing](docs/05-t
 - **Admin auth & CSRF**: Keys live in `$STATE_DIR/echo.db` (no `ECHO_API_KEY` env); empty `ALLOWED_EMAILS` rejects logins; `Origin` must match `PUBLIC_ORIGIN`.
 - **Console routing**: `/admin/*` falls back to `DASHBOARD_DIR/index.html` (404 if unbuilt); `/` stays JSON and unknown `/api/*` return JSON 404.
 - **Console structure**: Keep dashboard pages thin; put fetching/derivation in `src/lib` and `src/app/<page>/use-*.ts` for DOM-free unit testing.
-- **Liveness & staleness**: Uncached `/api/live` runs a local lookup without DB paths/diagnostics; DB >7d old reports `outdated` (non-200) with `ageDays`.
+- **Liveness & staleness**: Uncached `/api/live` runs a bounded (2,000 ms) local lookup without DB paths/diagnostics; DB >7d old reports `degraded` (503) with `ageDays`. For `/api/live` and monitoring setup, use `system1-live`.
 - **Prod deploy & proxy**: jp4 `proxy-caddy` must overwrite `X-Forwarded-For` with `CF-Connecting-IP`; `/data` is RO host DBs, `/state` is RW SQLite.
 - **Collector**: `/api/live` checks Worker liveness only (never probes/writes KV); report/read routes are unauth with token dedupe and 300s KV TTL.
 - **DNS probe**: UDP-only Go/Docker service on jp2 `:53`; changing its IP requires updating `ns1` A record & Uptime Kuma ([Ops](docs/09-operations.md)).

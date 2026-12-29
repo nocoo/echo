@@ -40,17 +40,22 @@ describe("GET /api/live", () => {
     vi.useRealTimers();
   });
 
-  test("returns surety-standard health response", async () => {
+  test("returns contract health response and headers", async () => {
     const app = createApp(lookupOk, { dataAge: fresh });
     const res = await app.request("/api/live");
 
     expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("application/json; charset=utf-8");
     expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(res.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(res.headers.get("x-robots-tag")).toBe("noindex");
 
     const body = (await res.json()) as Record<string, unknown>;
     expect(body.status).toBe("ok");
     expect(body.version).toBe(version);
+    expect(body.version).toMatch(/^\d+\.\d+\.\d+$/);
     expect(body.component).toBe("echo");
+    expect(body.checks).toEqual({ lookup: "ok", data: "ok" });
     expect(body.database).toEqual({ connected: true, ageDays: 0 });
     expect(typeof body.timestamp).toBe("string");
     expect(new Date(body.timestamp as string).toISOString()).toBe(body.timestamp as string);
@@ -59,47 +64,71 @@ describe("GET /api/live", () => {
     expect(JSON.stringify(body)).not.toContain("refreshedAt");
   });
 
-  test("reports outdated instead of ok once the data is older than a week", async () => {
-    const app = createApp(lookupOk, { dataAge: async () => ({ ageDays: 12, stale: true }) });
-    const res = await app.request("/api/live");
+  test("reports degraded instead of ok once the data is older than a week", async () => {
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const app = createApp(lookupOk, { dataAge: async () => ({ ageDays: 12, stale: true }) });
+      const res = await app.request("/api/live");
 
-    expect(res.status).toBe(503);
-    const body = (await res.json()) as Record<string, unknown>;
-    expect(body).toMatchObject({
-      status: "outdated",
-      database: { connected: true, ageDays: 12 },
-    });
-  });
-
-  test("reports error when the data age cannot be determined", async () => {
-    const app = createApp(lookupOk, { dataAge: async () => null });
-    const res = await app.request("/api/live");
-
-    expect(res.status).toBe(503);
-    const body = (await res.json()) as Record<string, unknown>;
-    expect(body).toMatchObject({
-      status: "error",
-      database: { connected: true, ageDays: null },
-    });
-  });
-
-  test("returns uncached 503 when the IP databases cannot serve a query", async () => {
-    for (const lookup of [
-      async () => null,
-      async () => {
-        throw new Error("private-database-path");
-      },
-    ]) {
-      const res = await createApp(lookup, { dataAge: fresh }).request("/api/live");
       expect(res.status).toBe(503);
-      expect(res.headers.get("cache-control")).toBe("no-store");
-      const body = await res.json();
+      const body = (await res.json()) as Record<string, unknown>;
       expect(body).toMatchObject({
-        status: "error",
-        version,
-        database: { connected: false },
+        status: "degraded",
+        checks: { lookup: "ok", data: "error" },
+        database: { connected: true, ageDays: 12 },
       });
-      expect(JSON.stringify(body)).not.toContain("private-database-path");
+    } finally {
+      errSpy.mockRestore();
+    }
+  });
+
+  test("reports down when the data age cannot be determined", async () => {
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      const app = createApp(lookupOk, { dataAge: async () => null });
+      const res = await app.request("/api/live");
+
+      expect(res.status).toBe(503);
+      const body = (await res.json()) as Record<string, unknown>;
+      expect(body).toMatchObject({
+        status: "down",
+        checks: { lookup: "ok", data: "error" },
+        database: { connected: true, ageDays: null },
+      });
+    } finally {
+      errSpy.mockRestore();
+    }
+  });
+
+  test("returns uncached 503 down when the IP databases cannot serve a query or time out", async () => {
+    const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    try {
+      for (const lookup of [
+        async () => null,
+        async () => {
+          throw new Error("private-database-path");
+        },
+        () => new Promise<never>(() => {}),
+      ]) {
+        const res = await createApp(lookup, { dataAge: fresh, liveTimeoutMs: 25 }).request(
+          "/api/live",
+        );
+        expect(res.status).toBe(503);
+        expect(res.headers.get("content-type")).toBe("application/json; charset=utf-8");
+        expect(res.headers.get("cache-control")).toBe("no-store");
+        expect(res.headers.get("x-content-type-options")).toBe("nosniff");
+        expect(res.headers.get("x-robots-tag")).toBe("noindex");
+        const body = await res.json();
+        expect(body).toMatchObject({
+          status: "down",
+          version,
+          checks: { lookup: "error" },
+          database: { connected: false },
+        });
+        expect(JSON.stringify(body)).not.toContain("private-database-path");
+      }
+    } finally {
+      errSpy.mockRestore();
     }
   });
 });

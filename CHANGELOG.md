@@ -1,5 +1,10 @@
 # Changelog
 
+## [v2.1.38] - 2026-12-29
+
+### Fixed
+- Align `/api/live` with `system1-live`: emit plain `X.Y.Z` version without `v` prefix, add shared 2,000 ms deadline, use `down`/`degraded` unhealthy statuses with `checks` and `console.error`, and add `charset=utf-8`, `nosniff`, and `noindex` headers on `ip-service` and `collector`.
+
 ## [v2.1.37] - 2026-12-27
 
 ### Changed

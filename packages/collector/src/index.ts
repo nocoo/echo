@@ -19,7 +19,14 @@ export default {
     if (request.method === "GET" && path === "/api/live") {
       return Response.json(
         { status: "ok", version: packageJson.version, service: "echo-collector" },
-        { headers: { "Cache-Control": "no-store" } },
+        {
+          headers: {
+            "content-type": "application/json; charset=utf-8",
+            "cache-control": "no-store",
+            "x-content-type-options": "nosniff",
+            "x-robots-tag": "noindex",
+          },
+        },
       );
     }
 

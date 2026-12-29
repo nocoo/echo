@@ -28,9 +28,27 @@ export interface AppOptions {
   fetchImpl?: typeof fetch;
   dataDir?: string;
   dashboardDir?: string;
+  liveTimeoutMs?: number;
 }
 
+const LIVE_TIMEOUT_MS = 2_000;
 const bootedAt = Date.now();
+
+async function withDeadline<T>(promise: Promise<T>, deadline: number): Promise<T> {
+  const remaining = deadline - Date.now();
+  if (remaining <= 0) throw new Error("live_timeout");
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      promise,
+      new Promise<never>((_, reject) => {
+        timer = setTimeout(() => reject(new Error("live_timeout")), remaining);
+      }),
+    ]);
+  } finally {
+    if (timer !== undefined) clearTimeout(timer);
+  }
+}
 
 function isValidApiKey(secret: string, resolveStore: () => Store): boolean {
   try {
@@ -60,29 +78,47 @@ export function createApp(lookup: LookupFn = lookupIp, options: AppOptions = {})
     dataDir: options.dataDir,
   });
 
-  app.get("/api/live", async (c) => {
-    c.header("Cache-Control", "no-store");
+  const liveTimeoutMs = options.liveTimeoutMs ?? LIVE_TIMEOUT_MS;
 
-    let connected: boolean;
+  app.get("/api/live", async () => {
+    const deadline = Date.now() + liveTimeoutMs;
+    let connected = false;
+    let age: DataAge | null = null;
+
     try {
-      connected = (await lookup("1.1.1.1")) !== null;
-    } catch {
-      connected = false;
+      connected = (await withDeadline(lookup("1.1.1.1"), deadline)) !== null;
+      age = await withDeadline(dataAge(), deadline);
+    } catch (err) {
+      console.error("live_check_failed", err instanceof Error ? err.message : String(err));
     }
 
-    const age = await dataAge();
-    const status = !connected || !age ? "error" : age.stale ? "outdated" : "ok";
+    const status = !connected || !age ? "down" : age.stale ? "degraded" : "ok";
+    if (status !== "ok") {
+      console.error("live_check_unhealthy", status);
+    }
 
-    return c.json(
+    return Response.json(
       {
         status,
         version,
         component: "echo",
+        checks: {
+          lookup: connected ? "ok" : "error",
+          data: age && !age.stale ? "ok" : "error",
+        },
         timestamp: new Date().toISOString(),
         uptime: Math.round((Date.now() - bootedAt) / 1000),
         database: { connected, ageDays: age?.ageDays ?? null },
       },
-      status === "ok" ? 200 : 503,
+      {
+        status: status === "ok" ? 200 : 503,
+        headers: {
+          "content-type": "application/json; charset=utf-8",
+          "cache-control": "no-store",
+          "x-content-type-options": "nosniff",
+          "x-robots-tag": "noindex",
+        },
+      },
     );
   });
 

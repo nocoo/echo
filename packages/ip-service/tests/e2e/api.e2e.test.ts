@@ -113,10 +113,14 @@ describe("api e2e", () => {
     const res = await fetch(`${baseUrl}/api/live`);
 
     expect(res.status).toBe(200);
+    expect(res.headers.get("content-type")).toBe("application/json; charset=utf-8");
+    expect(res.headers.get("cache-control")).toBe("no-store");
+    expect(res.headers.get("x-content-type-options")).toBe("nosniff");
+    expect(res.headers.get("x-robots-tag")).toBe("noindex");
 
     const body = (await res.json()) as Record<string, unknown>;
     expect(body.status).toBe("ok");
-    expect(body.version).toMatch(/^v\d+\.\d+\.\d+$/);
+    expect(body.version).toMatch(/^\d+\.\d+\.\d+$/);
   });
 
   test("ip endpoint returns structured response with location", async () => {
