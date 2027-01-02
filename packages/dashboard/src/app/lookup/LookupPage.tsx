@@ -31,7 +31,7 @@ export default function LookupPage() {
           className="flex flex-col gap-basalt-layout md:flex-row md:items-end"
           onSubmit={onSubmit}
         >
-          <Field label="目标地址" htmlFor="lookup-ip" className="flex-1">
+          <Field label="目标地址" htmlFor="lookup-ip" className="min-w-0 flex-1">
             <Input
               id="lookup-ip"
               value={ip}
@@ -39,11 +39,7 @@ export default function LookupPage() {
               onChange={(event) => setIp(event.target.value)}
             />
           </Field>
-          <Button
-            type="submit"
-            loading={loading}
-            icon={<Search strokeWidth={1.5} aria-hidden="true" />}
-          >
+          <Button type="submit" loading={loading} icon={<Search aria-hidden="true" />}>
             查询
           </Button>
         </form>
@@ -64,7 +60,7 @@ export default function LookupPage() {
       {model ? (
         <>
           <LookupHero model={model} />
-          <div className="grid auto-rows-fr gap-basalt-layout md:grid-cols-2 xl:grid-cols-4">
+          <div className="grid min-w-0 auto-rows-fr grid-cols-1 gap-basalt-layout md:grid-cols-2 xl:grid-cols-4">
             {model.providers.map((provider) => (
               <ProviderCard key={provider.name} provider={provider} />
             ))}

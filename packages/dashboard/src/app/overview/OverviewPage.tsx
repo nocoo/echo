@@ -48,31 +48,31 @@ export default function OverviewPage() {
 
       {error ? <Banner tone="danger" role="alert" description={error} /> : null}
 
-      <div className="hidden md:grid md:grid-cols-2 md:gap-basalt-layout xl:grid-cols-4">
+      <div className="hidden min-w-0 md:grid md:grid-cols-2 md:gap-basalt-layout xl:grid-cols-4">
         <StatCard
           label="数据年龄"
           value={metrics[0]?.value ?? "—"}
           subtitle="超过 7 天视为陈旧"
-          icon={<Clock3 strokeWidth={1.5} aria-hidden="true" />}
+          icon={<Clock3 aria-hidden="true" />}
           iconColor={tone.text}
         />
         <StatCard
           label="数据库"
           value={metrics[1]?.value ?? "—"}
           subtitle={stats ? `${stats.missingCount} 个缺失` : undefined}
-          icon={<Database strokeWidth={1.5} aria-hidden="true" />}
+          icon={<Database aria-hidden="true" />}
         />
         <StatCard
           label="总大小"
           value={metrics[2]?.value ?? "—"}
           subtitle="已安装文件合计"
-          icon={<HardDrive strokeWidth={1.5} aria-hidden="true" />}
+          icon={<HardDrive aria-hidden="true" />}
         />
         <StatCard
           label="有效 key"
           value={metrics[3]?.value ?? "—"}
           subtitle={stats ? `共 ${stats.keyCount} 个` : undefined}
-          icon={<KeyRound strokeWidth={1.5} aria-hidden="true" />}
+          icon={<KeyRound aria-hidden="true" />}
         />
       </div>
 
@@ -88,7 +88,7 @@ export default function OverviewPage() {
       </StatGrid>
 
       <div className="@container">
-        <div className="grid items-start gap-basalt-layout @min-2xl:grid-cols-2 @min-5xl:grid-cols-3">
+        <div className="grid min-w-0 grid-cols-1 items-start gap-basalt-layout @min-2xl:grid-cols-2 @min-5xl:grid-cols-3">
           {(model?.databases ?? []).map((database) => (
             <DatabaseCard key={database.filename} database={database} />
           ))}

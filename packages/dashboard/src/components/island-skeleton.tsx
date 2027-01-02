@@ -30,7 +30,7 @@ function TableSkeleton({ rows = 6 }: { rows?: number }) {
 
 function StatRowSkeleton() {
   return (
-    <div className="grid grid-cols-2 gap-basalt-layout md:grid-cols-4">
+    <div className="grid min-w-0 grid-cols-2 gap-basalt-layout md:grid-cols-4">
       {["a", "b", "c", "d"].map((key) => (
         <LayerCard key={key}>
           <div className="space-y-basalt-space-sm">
@@ -86,7 +86,7 @@ export function IslandSkeleton({ variant = "default" }: { variant?: PageVariant 
       ) : null}
       {variant === "keys" ? <TableSkeleton rows={6} /> : null}
       {variant === "default" ? (
-        <div className="grid gap-basalt-layout md:grid-cols-2">
+        <div className="grid min-w-0 grid-cols-1 gap-basalt-layout md:grid-cols-2">
           <CardSkeleton lines={4} />
           <CardSkeleton lines={4} />
         </div>

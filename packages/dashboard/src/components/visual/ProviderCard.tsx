@@ -13,7 +13,7 @@ export function ProviderCard({ provider }: { provider: ProviderResult }) {
   const fields = providerFields(provider.location);
 
   return (
-    <LayerCard className="h-full">
+    <LayerCard className="h-full min-w-0">
       <div className="flex h-full flex-col gap-basalt-layout-sm">
         <div className="flex items-center gap-basalt-space-lg">
           <ProviderIcon provider={provider.name} />
@@ -32,7 +32,7 @@ export function ProviderCard({ provider }: { provider: ProviderResult }) {
         </div>
 
         {fields.length > 0 ? (
-          <dl className="grid grid-cols-2 gap-x-basalt-space-lg gap-y-basalt-space-sm">
+          <dl className="grid min-w-0 grid-cols-2 gap-x-basalt-space-lg gap-y-basalt-space-sm">
             {fields.map((field) => (
               <div key={field.label} className="min-w-0">
                 <dt className="text-basalt-xs text-basalt-muted-foreground">{field.label}</dt>

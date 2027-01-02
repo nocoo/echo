@@ -20,7 +20,6 @@ export function ProviderIcon({ provider, size = "md" }: { provider: string; size
     >
       <Icon
         className={size === "sm" ? "size-basalt-icon" : "size-basalt-icon-lg"}
-        strokeWidth={1.5}
         aria-hidden="true"
       />
     </span>
