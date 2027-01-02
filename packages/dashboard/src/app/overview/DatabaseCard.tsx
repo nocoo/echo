@@ -41,7 +41,7 @@ export function DatabaseCard({ database }: { database: DatabaseEntry }) {
           <Badge tone={STATUS_TONES[database.status]}>{STATUS_LABELS[database.status]}</Badge>
         </div>
 
-        <dl className="grid grid-cols-2 gap-x-basalt-space-lg gap-y-basalt-space-sm">
+        <dl className="grid min-w-0 grid-cols-2 gap-x-basalt-space-lg gap-y-basalt-space-sm">
           <div className="min-w-0">
             <dt className="text-basalt-xs text-basalt-muted-foreground">大小</dt>
             <dd className={`truncate font-mono text-basalt-xs ${valueClass}`}>

@@ -82,7 +82,7 @@ function EchoSidebarBody({ variant, onNavigate, onDismiss, user, onSignOut }: Ap
                   key={item.href}
                   href={item.href}
                   active={isActivePath(location.pathname, item.href)}
-                  icon={<Icon strokeWidth={1.5} aria-hidden="true" />}
+                  icon={<Icon aria-hidden="true" />}
                   label={item.label}
                   onClick={onNavigate}
                 />

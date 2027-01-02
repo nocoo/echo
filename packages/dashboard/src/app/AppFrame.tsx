@@ -58,10 +58,6 @@ function AppFrameShell() {
     setMobileOpen(false);
   }, [location.pathname, setMobileOpen]);
 
-  useEffect(() => {
-    if (!isMobile) setMobileOpen(false);
-  }, [isMobile, setMobileOpen]);
-
   const logout = async () => {
     if (loggingOut) return;
     setLoggingOut(true);
@@ -96,44 +92,41 @@ function AppFrameShell() {
     <AppShell>
       <AppSkipLink>跳到主内容</AppSkipLink>
 
-      {!isMobile ? (
+      <div className="hidden md:flex">
         <SidebarProvider storageKey="echo:sidebar-collapsed">
           <AppSidebar user={user} onSignOut={handleSignOut} />
         </SidebarProvider>
-      ) : null}
+      </div>
 
-      {isMobile ? (
-        <SidebarDrawer
-          id={drawerId}
-          open={mobileOpen}
-          onOpenChange={setMobileOpen}
-          returnFocusRef={menuButton}
-          title="导航菜单"
-          description="浏览 Echo 管理台页面"
-        >
-          <AppSidebar
-            variant="mobile"
-            user={user}
-            onSignOut={handleSignOut}
-            onNavigate={() => setMobileOpen(false)}
-            onDismiss={() => setMobileOpen(false)}
-          />
-        </SidebarDrawer>
-      ) : null}
+      <SidebarDrawer
+        id={drawerId}
+        open={mobileOpen}
+        onOpenChange={setMobileOpen}
+        returnFocusRef={menuButton}
+        title="导航菜单"
+        description="浏览 Echo 管理台页面"
+      >
+        <AppSidebar
+          variant="mobile"
+          user={user}
+          onSignOut={handleSignOut}
+          onNavigate={() => setMobileOpen(false)}
+          onDismiss={() => setMobileOpen(false)}
+        />
+      </SidebarDrawer>
 
       <AppMain>
         <AppHeader
           density={isMobile ? "compact" : "default"}
           leading={
-            isMobile ? (
-              <AppHeaderMenuButton
-                ref={menuButton}
-                label="打开导航菜单"
-                aria-controls={drawerId}
-                aria-expanded={mobileOpen}
-                onClick={() => setMobileOpen(true)}
-              />
-            ) : null
+            <AppHeaderMenuButton
+              ref={menuButton}
+              className="md:hidden"
+              label="打开导航菜单"
+              aria-controls={drawerId}
+              aria-expanded={mobileOpen}
+              onClick={() => setMobileOpen(true)}
+            />
           }
           breadcrumbs={headerBreadcrumbs}
           breadcrumbsLabel="面包屑导航"
@@ -153,13 +146,11 @@ function AppFrameShell() {
             </>
           }
         />
-        <div className="flex min-h-0 min-w-0 flex-1 flex-col px-basalt-space-lg pb-basalt-space-lg md:px-basalt-layout-sm md:pb-basalt-layout-sm">
-          <ContentIsland>
-            <Suspense fallback={<IslandSkeleton variant={page.variant} />}>
-              <Outlet />
-            </Suspense>
-          </ContentIsland>
-        </div>
+        <ContentIsland>
+          <Suspense fallback={<IslandSkeleton variant={page.variant} />}>
+            <Outlet />
+          </Suspense>
+        </ContentIsland>
       </AppMain>
     </AppShell>
   );

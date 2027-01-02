@@ -130,7 +130,7 @@ export default function KeysPage() {
           empty={
             <Empty
               size="sm"
-              icon={<KeyRound strokeWidth={1.5} aria-hidden="true" />}
+              icon={<KeyRound aria-hidden="true" />}
               title="还没有 API key"
               description="新建一个即可查询指定地址。"
             />

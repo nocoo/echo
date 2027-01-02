@@ -88,7 +88,7 @@ for (const colorScheme of ["light", "dark"] as const) {
         includeHidden: true,
       });
       const drawer = page.locator('[data-slot="sidebar-drawer"]');
-      await expect(page.locator("[data-basalt-sidebar]")).toHaveCount(0);
+      await expect(page.locator("[data-basalt-sidebar]")).toBeHidden();
       await expect(menu).toHaveAttribute("aria-expanded", "false");
       await menu.focus();
       await page.keyboard.press("Enter");
