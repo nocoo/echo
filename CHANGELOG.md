@@ -1,5 +1,11 @@
 # Changelog
 
+## [v2.1.39] - 2027-01-02
+
+### Changed
+- Upgrade @nocoo/basalt to ^3.10.5 and polish mobile Safari shell (#450)
+- Bump ws from 8.23.1 to 8.23.4 (#446)
+
 ## [v2.1.38] - 2026-12-29
 
 ### Fixed

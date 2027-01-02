@@ -41,7 +41,7 @@
     },
     "packages/ip-service": {
       "name": "@echo/ip-service",
-      "version": "2.1.38",
+      "version": "2.1.39",
       "dependencies": {
         "hono": "4.13.26",
         "ip2region.js": "3.2.2",

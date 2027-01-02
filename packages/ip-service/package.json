@@ -1,6 +1,6 @@
 {
   "name": "@echo/ip-service",
-  "version": "2.1.38",
+  "version": "2.1.39",
   "module": "src/index.ts",
   "type": "module",
   "private": true,
